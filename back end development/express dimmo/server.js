@@ -44,6 +44,7 @@ let students =
 ];
 
 // Custom middleware
+
 const myMiddleware = (req, res, next) => {
     console.log("hidden middleware working");
     next();
