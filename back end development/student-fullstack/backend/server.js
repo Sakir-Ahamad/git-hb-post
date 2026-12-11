@@ -1,0 +1,38 @@
+import express from "express";
+import pool from "./config/database.js";
+
+const app = express();
+app.use(express.json());
+
+app.get("/",(req, res) => {
+    res.send("students api is working");
+
+});
+
+app.get("/api/students", async (req,res) => {
+    try {
+        const result = await pool.query("SELECT * FROM project_students");
+        res.status(200).json(result.rows);
+
+    }
+    catch (error) {
+        console.log(error);
+        res.status(500).json({message: "internal server error"});
+    }
+});
+
+app.get("/api/courses", async (req, res) => {
+    try {
+        const result = await pool.query("SELECT * FROM project_courses");
+        res.status(200).json(result.rows);
+    }
+    catch (error) {
+        console.log(error);
+        res.status(500).json({message: "internal server error"});
+    }
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
