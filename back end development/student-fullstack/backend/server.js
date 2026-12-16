@@ -6,7 +6,7 @@ import courseRoutes from "./routes/courseRoute.js";
 const app = express();
 app.use(express.json());
 app.use("/api/students", studentRoutes);
-app.use("/api/course",courseRoutes);
+app.use("/api/courses",courseRoutes);
 
 
 app.get("/",(req, res) => {
@@ -30,7 +30,7 @@ app.get("/api/students", async (req,res) => {
     }
 });
 
-app.get("/api/courses", async (req, res) => {
+app.get("/api/course", async (req, res) => {
     try {
         const result = await pool.query("SELECT * FROM project_courses");
         res.status(200).json(result.rows);
