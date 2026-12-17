@@ -18,10 +18,10 @@ router.post ("/",async(req, res) => {
     const {course_id , course_name, duration } =req.body;
 
     const result = await pool.query(
-        `INSERT INTO project_courses (course_id,course_name, duration) 
-        VALUES ($1, $2, $3 )
+        `INSERT INTO project_courses (course_name, duration) 
+        VALUES ($1, $2 )
          RETURNING *`,
-        [course_id,course_name , duration  ]
+        [course_name , duration  ]
     );
     res.status(201).json
     ({
@@ -37,12 +37,12 @@ router.put("/:id", async (req, res) => {
 
     const result = await pool.query(
         `UPDATE project_courses
-        SET course_id = $1,
-         course_name = $2, 
-         duration = $3 
-        WHERE course_id = $4
+        SET 
+         course_name = $1, 
+         duration = $2 
+        WHERE course_id = $3
         RETURNING *`,
-        [course_id, course_name, duration, id]// sql injection prevention
+        [ course_name, duration, id]// sql injection prevention
     );
 
     if (result.rowsCount === 0) {
