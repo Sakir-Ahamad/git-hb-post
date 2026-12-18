@@ -3,12 +3,20 @@ import pool from "../config/database.js";
 
 const router = express.Router();
 
+// get all student
 router.get("/students", async (req, res) => {
-    const result =await pool.query("SELECT * FROM project_students ORDER BY  STUDENT_ID ");
-    res.status(200).json(result.rows);
+    const search = req.query.search || "";
+    const result =await pool.query
+    (`SELECT * FROM project_students
+        WHERE student_name ILIKE $1
+        ORDER BY  STUDENT_ID`, [`%${search}%`]);
 
-});
+      res.status(200).json(result.rows);
 
+    });
+
+
+//post a student
 router.post ("/",async(req, res) => {
     const { student_name, age, email,course_id } =req.body;
 

@@ -30,6 +30,8 @@ app.get("/api/students", async (req,res) => {
     }
 });
 
+
+
 app.get("/api/course", async (req, res) => {
     try {
         const result = await pool.query("SELECT * FROM project_courses");
