@@ -1,5 +1,6 @@
 import express from "express";
 import pool from "../config/database.js";
+import validatestudent from "../middleware/validatestudent.js";
 
 const router = express.Router();
 
@@ -17,7 +18,7 @@ router.get("/students", async (req, res) => {
 
 
 //post a student
-router.post ("/",async(req, res) => {
+router.post ("/",validatestudent, async(req, res) => {
     const { student_name, age, email,course_id } =req.body;
 
     const result = await pool.query(
@@ -34,7 +35,7 @@ router.post ("/",async(req, res) => {
 });
 
 // Updaate a student by id
-router.put("/:id", async (req, res) => {
+router.put("/:id",validatestudent, async (req, res) => {
     const { id } = req.params;
     const { student_name, age, email, course_id } = req.body;
 
@@ -56,7 +57,7 @@ router.put("/:id", async (req, res) => {
 });
 
 // Delete a student by id
-router.delete("/:id", async (req, res) => {
+router.delete("/:id",validatestudent, async (req, res) => {
     const { id } = req.params;
     const result = await pool.query(
         `DELETE FROM project_students WHERE student_id = $1 RETURNING *`,

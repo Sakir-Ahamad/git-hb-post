@@ -13,7 +13,7 @@ app.get("/",(req, res) => {
     res.send("students api is working");
 
 });
-
+ 
 app.get("/api/students", async (req, res) => {
     res.send("student added successfully");
 });
