@@ -2,12 +2,13 @@ import express from "express";
 import pool from "./config/database.js";
 import studentRoutes from "./routes/student routes.js";
 import courseRoutes from "./routes/courseRoute.js";
+import errorhandler from "./middleware/errorhandler.js";
 
 const app = express();
 app.use(express.json());
 app.use("/api/students", studentRoutes);
 app.use("/api/courses",courseRoutes);
-
+app.use(errorhandler);
 
 app.get("/",(req, res) => {
     res.send("students api is working");
@@ -41,6 +42,12 @@ app.get("/api/course", async (req, res) => {
         console.log(error);
         res.status(500).json({message: "internal server error"});
     }
+});
+
+app.use((req,res)=> {
+    res.status(404).json({
+        message:"api endpoint not found"
+    });
 });
 
 const PORT = process.env.PORT || 3000;

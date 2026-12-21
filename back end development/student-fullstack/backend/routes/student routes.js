@@ -2,6 +2,7 @@ import express from "express";
 import pool from "../config/database.js";
 import validatestudent from "../middleware/validatestudent.js";
 
+
 const router = express.Router();
 
 // get all student
