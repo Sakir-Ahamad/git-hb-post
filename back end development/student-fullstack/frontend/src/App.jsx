@@ -122,7 +122,7 @@ function App() {
 export default App
 */
 
-function app() {
+/*function app() {
   const name ="raja";
   const age ="22";
 
@@ -138,5 +138,92 @@ function app() {
   );
   
 };
+*/
+
+/*import Navbar from "./components/navbar.jsx";
+
+function App () {
+  return(
+    <div>
+      <Navbar/>
+      <h1>Dash_Board </h1>
+      <p>Welcome_To_Our_Application </p>
+    </div>
+  );
+}
+*/
+
+// import studentCard from "./components/studentCard.jsx";
+// function App (){
+//   return(
+//     <>
+//     <studentCard
+   
+//     name="raja"
+//     agege={18}
+//     course="SE"
+//     />
+    
+
+//     <studentCard
+//     name="kumar"
+//     age={20}
+//     course="SFT"
+//     />
+//     </>
+//   );
+// }
+
+
+// export default App;
+
+/*import StudentCard from "./components/studentCard.jsx";
+
+function App() {
+  return (
+    <>
+      <StudentCard name="raja" age={18} course="ETC" />
+      <StudentCard name="kumar" age={20} course="SFT" />
+      <StudentCard name="kamala" age={23} course="ICT" />
+    </>
+  );
+}
+
+export default App;
+*/
+
+/*import { useState } from "react";
+
+function App() {
+ const [count,setcount] =useState(0);
+
+ return(
+  <>
+  <h1>Count :{count}</h1>
+  <button onClick={() => setcount(c=>c+1)}> Increase </button>
+
+  <button onClick={()=> setcount(c=>c-1)}> Descrease </button>
+
+  <button onClick={()=> setcount(0)}> Resert </button>
+  </>
+ );
+}
+
+export default App;
+
+*/
+
+function App()
+{
+  function handleclick()
+  {
+    alert("Button Clicked!");
+
+  }
+
+  return(
+  <button onClick={handleclick}> Click Me </button>
+  );
+}
 
 export default App;
