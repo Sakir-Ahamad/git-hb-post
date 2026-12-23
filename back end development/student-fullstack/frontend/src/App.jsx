@@ -122,6 +122,8 @@ function App() {
 export default App
 */
 
+//import { useState } from "react";
+
 /*function app() {
   const name ="raja";
   const age ="22";
@@ -213,7 +215,7 @@ export default App;
 
 */
 
-function App()
+/*function App()
 {
   function handleclick()
   {
@@ -226,4 +228,90 @@ function App()
   );
 }
 
+export default App;
+*/
+
+/*function App()
+{
+  function handlewelcome()
+  {
+    alert("Welcome student!");
+
+  }
+
+   function handlethankyou()
+  {
+    alert("Thankyou!");
+
+  }
+
+  return(
+    <>
+     <button onClick={handlewelcome}> Welcome </button>
+     <button onClick={handlethankyou}> Thank You </button>
+    </>
+ );
+}
+
+ export default App;
+*/
+
+ 
+// function App()
+// {
+//   function handleclick()
+//   {
+//     alert("Thank You!");
+
+//   }
+
+//   return(
+//   <button onClick={handleclick}> Thank You </button>
+//   );
+// }
+
+// export default App;
+
+// import { useState } from "react";
+// function App () {
+//   const[isLoggedIn,setIsLoggedIn]=useState(false);
+
+//   return(
+//    <>
+//    {
+//     isLoggedIn? (
+//       <h1> WelCome To DashBoard </h1>
+//     ) :
+
+//     (<h1>Please Login </h1>)
+     
+//   }  
+
+//   <button onClick={()=> setIsLoggedIn (v=> !v)}> { isLoggedIn?  "logout" : "Login"} </button> 
+//    </>
+
+
+//   );
+// } 
+
+
+
+ 
+
+ //student list creation
+
+ function App (){
+  const students=[
+    {id:10, name:"Sakir"},
+     {id:11, name:"Ahamad"},
+      {id:12, name:"Sanha"}
+  ];
+
+  return (
+    <>
+    <h1>Student List </h1>
+    {students.map(student =>(<p key={student.id}>{student.name}</p>))}
+    </>
+  );
+}
 export default App;
