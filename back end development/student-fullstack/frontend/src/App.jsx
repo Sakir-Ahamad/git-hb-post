@@ -320,7 +320,7 @@ export default App;
 
 //controlled componet 
 
-import { useState } from "react";
+/*import { useState } from "react";
 
 function App(){
   const[name,setName]=useState("");
@@ -349,3 +349,63 @@ function App(){
 }
 
 export default App;
+
+*/
+
+//react router 
+import { Routes,Route,Link} from "react-router"
+
+function Home () {
+  return <h1>This is Home Page </h1>;
+
+}
+
+function Student () {
+  return <h1>This Is Student Page</h1>;
+
+}
+
+function About () {
+  return <h1>This Is About Page </h1>;
+
+}
+
+function Service (){
+  return <h1>This Is Service Page </h1>;
+
+}
+
+function App () {
+  return(
+    <>
+    <nav>
+      <Link to ="/" >Home </Link>
+      {"|"}
+      
+      <Link to ="/student" >Students  </Link>
+      {"|"}
+
+      <Link to ="/about" >About </Link>
+      {"|"}
+
+      <Link to ="/service" >Service </Link>
+      {"|"}
+
+    </nav>
+
+    <Routes>
+      <Route path="/" element ={<Home/>}/>
+
+      <Route path="/Student" element ={<Student/>}/>
+
+      <Route path ="/about" element ={<About/>}/>
+
+      <Route path ="/service" element ={<Service/>}/>
+
+    </Routes>
+    </>
+  );
+}
+
+export default App;
+
