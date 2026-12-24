@@ -320,4 +320,32 @@ export default App;
 
 //controlled componet 
 
-import {}
+import { useState } from "react";
+
+function App(){
+  const[name,setName]=useState("");
+
+  function handlesubmit (event){
+    event.preventDefault();
+    alert(`student name:${name}`);
+
+  }
+
+  
+    return(
+      <form onSubmit={handlesubmit}>
+        <label>Student Name</label>
+        <input type="text"
+        value={name}
+        onChange={event=>setName ( event.target.value)}
+        required/>
+
+        <button type="Submit">
+          Submit 
+        </button>
+      </form>
+    );
+  
+}
+
+export default App;
