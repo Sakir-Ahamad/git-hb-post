@@ -299,7 +299,7 @@ export default App;
  
 
  //student list creation
-
+/*
  function App (){
   const students=[
     {id:10, name:"Sakir"},
@@ -315,3 +315,9 @@ export default App;
   );
 }
 export default App;
+
+*/
+
+//controlled componet 
+
+import {}
