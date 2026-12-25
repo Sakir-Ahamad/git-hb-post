@@ -354,6 +354,7 @@ export default App;
 
 //react router 
 /*import { Routes,Route,Link} from "react-router"
+//import Students from "./pages/students.jsx";
 
 function Home () {
   return <h1>This is Home Page </h1>;
@@ -410,4 +411,14 @@ function App () {
 export default App;
 */
 
+//mini project
+import Students from "./pages/students.jsx";
 
+function App() {
+  return(
+    <Students />
+
+  );
+}
+
+export default App;
