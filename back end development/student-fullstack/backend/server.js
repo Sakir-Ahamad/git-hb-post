@@ -3,8 +3,12 @@ import pool from "./config/database.js";
 import studentRoutes from "./routes/student routes.js";
 import courseRoutes from "./routes/courseRoute.js";
 import errorhandler from "./middleware/errorhandler.js";
+import cors from "cors"
+
 
 const app = express();
+// cors configration 
+app.use(cors({origin:process.env.FRONTEND_URL || "http://localhost:5173"}));
 app.use(express.json());
 app.use("/api/students", studentRoutes);
 app.use("/api/courses",courseRoutes);
