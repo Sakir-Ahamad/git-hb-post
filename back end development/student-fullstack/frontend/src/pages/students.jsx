@@ -1,4 +1,5 @@
 import { useState } from "react";
+import apiRequest from "../service/api";
 function Students(){
     const [students,setStudents]=useState([
         {id:1, name:"kumar",age:20},
@@ -9,6 +10,18 @@ function Students(){
     const[name,setName] =useState ("");
     const[age,setAge]=useState ("");
     
+async function getStudents() {
+    try {
+        const data =await apiRequest("students");
+        console.log(data);
+    }
+
+    {
+        catch (error) {
+
+        }
+    }
+}
     function addStudent (event){
         event.preventDefault();
 
@@ -53,6 +66,8 @@ function Students(){
   return(
     <div>
         <h1>Student Managment Systerm </h1>
+
+        <button onClick={getStudents}>Get Students</button>
         <form onSubmit={addStudent}>
             <input
             placeholder="Student Name"

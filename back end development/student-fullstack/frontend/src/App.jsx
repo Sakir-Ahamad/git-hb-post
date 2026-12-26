@@ -354,7 +354,10 @@ export default App;
 
 //react router 
 /*import { Routes,Route,Link} from "react-router"
-//import Students from "./pages/students.jsx";
+import Students from "./pages/students.jsx";
+
+const API_URL=import.meta.env.VITE_API_URL;
+
 
 function Home () {
   return <h1>This is Home Page </h1>;
@@ -366,7 +369,9 @@ function Student () {
 
 }
 
-function About () {
+
+
+unction About () {
   return <h1>This Is About Page </h1>;
 
 }
@@ -393,11 +398,11 @@ function App () {
       {"|"}
 
     </nav>
-
+    <p>Backend API:{API_URL}</p>
     <Routes>
       <Route path="/" element ={<Home/>}/>
 
-      <Route path="/Student" element ={<Student/>}/>
+      <Route path="/Students" element ={<Student/>}/>
 
       <Route path ="/about" element ={<About/>}/>
 
