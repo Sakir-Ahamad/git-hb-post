@@ -16,11 +16,11 @@ async function getStudents() {
         console.log(data);
     }
 
-    // {
-    //     catch (error) {
+    {
+      catch (error) {
 
-    //     }
-    // }
+        }
+    }
 }
     function addStudent (event){
         event.preventDefault();
