@@ -353,7 +353,7 @@ export default App;
 */
 
 //react router 
-/*import { Routes,Route,Link} from "react-router"
+import { Routes,Route,Link} from "react-router"
 import Students from "./pages/students.jsx";
 
 const API_URL=import.meta.env.VITE_API_URL;
@@ -371,7 +371,7 @@ function Student () {
 
 
 
-unction About () {
+function About () {
   return <h1>This Is About Page </h1>;
 
 }
@@ -414,10 +414,10 @@ function App () {
 }
 
 export default App;
-*/
+
 
 //mini project
-import Students from "./pages/students.jsx";
+/*import Students from "./pages/students.jsx";
 
 function App() {
   return(
@@ -427,3 +427,4 @@ function App() {
 }
 
 export default App;
+*/
