@@ -1,5 +1,5 @@
 import { useState } from "react";
-import apiRequest from "../service/api";
+import apiRequest from "../service/api.js";
 function Students(){
     const [students,setStudents]=useState([
         {id:1, name:"kumar",age:20},
@@ -16,11 +16,11 @@ async function getStudents() {
         console.log(data);
     }
 
-    {
+    
       catch (error) {
-
+     console.log(error.message);
         }
-    }
+    
 }
     function addStudent (event){
         event.preventDefault();
