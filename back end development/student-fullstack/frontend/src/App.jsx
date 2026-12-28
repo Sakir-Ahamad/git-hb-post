@@ -355,6 +355,8 @@ export default App;
 //react router 
 import { Routes,Route,Link} from "react-router"
 import Students from "./pages/students.jsx";
+import Login from "./pages/login.jsx";
+
 
 const API_URL=import.meta.env.VITE_API_URL;
 
@@ -393,6 +395,9 @@ function App () {
 
       <Link to ="/about" >About </Link>
       {"|"}
+      
+      <link to ="/login" >Login </link>
+      {"|"}
 
       <Link to ="/service" >Service </Link>
       {"|"}
@@ -405,6 +410,8 @@ function App () {
       <Route path="/Students" element ={<Student/>}/>
 
       <Route path ="/about" element ={<About/>}/>
+
+      <Route path ="/login" element ={<Login/>}/>
 
       <Route path ="/service" element ={<Service/>}/>
 
