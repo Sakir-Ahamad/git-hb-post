@@ -6,13 +6,13 @@ function Login(){
 
 
     function handleLogin(event) {
-        event.praventDefault();
+        event.preventDefault();
 
         console.log ("Email,email");
         console.log("Password,password");
 
+    
     }
-
     
     return(
             <div>
@@ -40,7 +40,7 @@ function Login(){
                      <button type="Submit">Login</button>
                 </form>
             </div>
-    );
+        );
     
 }
 
