@@ -1,0 +1,158 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0b101b;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: #f8fafc;
+}
+
+.game-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hud-pill {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  border-radius: 12px;
+  padding: 7px 12px;
+  min-width: 88px;
+  text-align: center;
+}
+
+.hud-pill span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.hud-pill strong {
+  font-family: "Outfit", sans-serif;
+  font-size: 18px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(7, 11, 20, 0.72);
+  backdrop-filter: blur(6px);
+  z-index: 10;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.card {
+  width: min(380px, 100%);
+  background: #111827;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.14);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.badge.danger {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.2);
+}
+
+h1, h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+p {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px 0 20px;
+}
+
+.stats > div {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 10px 6px;
+}
+
+.stats span {
+  display: block;
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.stats strong {
+  font-family: "Outfit", sans-serif;
+  font-size: 18px;
+  color: #fbbf24;
+}
+
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-family: "Outfit", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #0b101b;
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  cursor: pointer;
+}

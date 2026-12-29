@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b101b" />
+  <title>Cardrive — 3-Lane Endless Highway</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <canvas id="gameCanvas" aria-label="Cardrive 3-lane highway game"></canvas>
+
+    <!-- Top HUD -->
+    <header class="hud" aria-live="polite">
+      <div class="hud-pill">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-value" id="scoreValue">0</span>
+      </div>
+      <div class="hud-pill">
+        <span class="hud-label">BEST</span>
+        <span class="hud-value" id="bestValue">0</span>
+      </div>
+      <div class="hud-pill hud-pill--coin">
+        <span class="hud-label">COINS</span>
+        <span class="hud-value" id="coinsValue">0</span>
+      </div>
+    </header>
+
+    <!-- Active Boost Indicator -->
+    <div class="boost-banner hidden" id="boostBanner" aria-live="polite">
+      <span class="boost-dot"></span>
+      <span id="boostText">TURBO BOOST</span>
+    </div>
+
+    <!-- Start Overlay -->
+    <section class="overlay" id="startOverlay" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+      <div class="card">
+        <div class="badge">3-LANE HIGHWAY</div>
+        <h1 class="title" id="startTitle">CARDRIVE</h1>
+        <p class="subtitle">Weave through traffic, grab coins, and trigger turbo boosts as speed ramps up.</p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label">BEST SCORE</span>
+            <span class="stat-value" id="startBest">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BANKED COINS</span>
+            <span class="stat-value" id="startCoins">0</span>
+          </div>
+        </div>
+
+        <div class="controls-hint">
+          <span><strong>Mobile:</strong> Swipe Left / Right</span>
+          <span><strong>Desktop:</strong> &larr; / &rarr; or A / D</span>
+        </div>
+
+        <button class="btn-primary" id="startBtn" type="button">START DRIVE</button>
+      </div>
+    </section>
+
+    <!-- Game Over Overlay -->
+    <section class="overlay hidden" id="gameOverOverlay" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+      <div class="card">
+        <div class="badge badge--danger">CRASHED</div>
+        <h2 class="title title--sm" id="gameOverTitle">GAME OVER</h2>
+        <p class="crash-reason" id="crashReason">Collided with traffic.</p>
+
+        <div class="new-best hidden" id="newBestBadge">NEW HIGH SCORE!</div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label">FINAL SCORE</span>
+            <span class="stat-value" id="finalScore">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">RUN COINS</span>
+            <span class="stat-value" id="runCoins">0</span>
+          </div>
+        </div>
+
+        <div class="banked-line">
+          Best: <strong id="overBest">0</strong> &middot; Banked Coins: <strong id="overCoins">0</strong>
+        </div>
+
+        <button class="btn-primary" id="restartBtn" type="button">PLAY AGAIN</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>

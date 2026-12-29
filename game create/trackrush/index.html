@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>TrackRush — 3-Lane Endless Runner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="game-shell" id="gameShell">
+      <canvas id="gameCanvas" aria-label="TrackRush 3-lane endless runner"></canvas>
+
+      <!-- In-Game HUD -->
+      <header class="hud" id="hud" hidden>
+        <div class="hud-left">
+          <div class="hud-pill">
+            <span class="hud-label">SCORE</span>
+            <span class="hud-value" id="hudScore">0</span>
+          </div>
+          <div class="hud-pill hud-pill-gold">
+            <span class="coin-dot" aria-hidden="true"></span>
+            <span class="hud-value" id="hudCoins">0</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-pill hud-pill-speed">
+            <span class="hud-value" id="hudSpeed">1.0x</span>
+          </div>
+          <button
+            type="button"
+            class="hud-icon-btn"
+            id="touchPadBtn"
+            aria-label="Toggle on-screen touch buttons"
+            title="Toggle On-Screen Buttons"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2Zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2Zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5Zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5Z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="hud-icon-btn"
+            id="muteBtn"
+            aria-label="Mute sound"
+            title="Toggle Sound (M)"
+          >
+            <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02ZM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77Z" />
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63Zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71ZM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3ZM12 4 9.91 6.09 12 8.18V4Z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="hud-icon-btn"
+            id="pauseBtn"
+            aria-label="Pause game"
+            title="Pause (P)"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M6 19h4V5H6v14Zm8-14v14h4V5h-4Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Optional Subtle On-Screen Touch Controls -->
+      <div class="touch-controls" id="touchControls" hidden>
+        <button type="button" class="touch-btn" id="tcLeft" aria-label="Move Left">&#9664;</button>
+        <div class="touch-center-col">
+          <button type="button" class="touch-btn touch-btn-sm" id="tcJump" aria-label="Jump">&#9650; JUMP</button>
+          <button type="button" class="touch-btn touch-btn-sm" id="tcSlide" aria-label="Slide">&#9660; SLIDE</button>
+        </div>
+        <button type="button" class="touch-btn" id="tcRight" aria-label="Move Right">&#9654;</button>
+      </div>
+
+      <!-- Start Overlay -->
+      <div class="overlay" id="startOverlay">
+        <div class="modal-card">
+          <span class="badge-tag">3-LANE ENDLESS RUNNER</span>
+          <h1 class="game-title">Track<span>Rush</span></h1>
+          <p class="game-tagline">Dodge oncoming trains, leap low barriers, and slide under gantries.</p>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <span class="stat-label">HIGH SCORE</span>
+              <span class="stat-val" id="startHighScore">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">TOTAL COINS</span>
+              <span class="stat-val stat-gold" id="startTotalCoins">0</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn-play" id="playBtn">PLAY NOW</button>
+
+          <div class="controls-hint">
+            <span><strong>Mobile:</strong> Swipe Left/Right • Up (Jump) • Down (Slide)</span>
+            <span><strong>PC:</strong> Arrow Keys / WASD • Space (Jump)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div class="overlay" id="pauseOverlay" hidden>
+        <div class="modal-card modal-card-sm">
+          <span class="badge-tag">PAUSED</span>
+          <h2 class="overlay-heading">Take a Breather</h2>
+          <div class="overlay-actions">
+            <button type="button" class="btn-play" id="resumeBtn">RESUME</button>
+            <button type="button" class="btn-secondary" id="restartFromPauseBtn">RESTART</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div class="overlay" id="gameOverOverlay" hidden>
+        <div class="modal-card">
+          <span class="badge-tag badge-danger" id="gameOverBadge">CRASHED!</span>
+          <h2 class="overlay-heading">Run Complete</h2>
+
+          <div class="new-best-pill" id="newBestPill" hidden>NEW HIGH SCORE!</div>
+
+          <div class="stats-grid-3">
+            <div class="stat-box">
+              <span class="stat-label">SCORE</span>
+              <span class="stat-val" id="finalScore">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">HIGH SCORE</span>
+              <span class="stat-val" id="finalHighScore">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">COINS</span>
+              <span class="stat-val stat-gold" id="finalCoins">0</span>
+            </div>
+          </div>
+
+          <p class="bank-note">
+            Total Coins Banked: <strong id="finalTotalCoins">0</strong>
+          </p>
+
+          <button type="button" class="btn-play" id="playAgainBtn">PLAY AGAIN</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>

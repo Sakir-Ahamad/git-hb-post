@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <title>RuinsChase — Ancient Temple Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell" id="gameShell">
+    <canvas id="gameCanvas" aria-label="RuinsChase 3-lane temple runner"></canvas>
+
+    <div class="hud">
+      <div class="hud-pill"><span>SCORE</span><strong id="scoreVal">0</strong></div>
+      <div class="hud-pill"><span>BEST</span><strong id="bestVal">0</strong></div>
+      <div class="hud-pill"><span>COINS</span><strong id="coinsVal">0</strong></div>
+    </div>
+
+    <div class="overlay" id="startOverlay">
+      <div class="card">
+        <div class="badge">ANCIENT RUINS</div>
+        <h1>RuinsChase</h1>
+        <p>Swipe left/right to switch lanes, up to jump, down to slide. Beat the collapsing stone traps.</p>
+        <button id="startBtn" type="button">START RUN</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="gameOverOverlay">
+      <div class="card">
+        <div class="badge danger" id="crashReason">TRAP HIT</div>
+        <h2>Run Complete</h2>
+        <div class="stats">
+          <div><span>SCORE</span><strong id="finalScore">0</strong></div>
+          <div><span>HIGH SCORE</span><strong id="finalBest">0</strong></div>
+          <div><span>COINS</span><strong id="finalCoins">0</strong></div>
+        </div>
+        <button id="restartBtn" type="button">PLAY AGAIN</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
