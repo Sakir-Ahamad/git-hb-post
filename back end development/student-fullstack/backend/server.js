@@ -5,6 +5,8 @@ import courseRoutes from "./routes/courseRoute.js";
 import errorhandler from "./middleware/errorhandler.js";
 import cors from "cors"
 import authRoutes from "./routes/authRoutes.js";
+import "dotenv/config";
+
 
 const app = express();
 // cors configration 
