@@ -1,21 +1,29 @@
-const API_URL=import.meta.env.VITE_API_URL;
 
-//common API function
-async function apiRequest(endpoint,options={}) {
-    const response = await fetch (`${API_URL}${endpoint}`,options);
-   if(!response.ok){
-    throw new Error("API Request Failed");
+const API_URL = import.meta.env.VITE_API_URL;
 
-   } 
+async function apiRequest(endpoint, options = {}) {
+    const token = localStorage.getItem("token");
 
-   return response.json();
+    const headers = {
+        "Content-Type": "application/json",
+        ...(options.headers || {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {})
+    };
+
+    const response = await fetch(`${API_URL}${endpoint}`, {
+        ...options,
+        headers
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "API request failed");
+    }
+
+    return data;
 }
 
 export default apiRequest;
-
-
-
-
-
 
 

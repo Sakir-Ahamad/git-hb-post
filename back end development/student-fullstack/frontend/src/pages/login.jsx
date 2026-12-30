@@ -28,6 +28,7 @@ function Login(){
 
             alert(data.message);
             console.log (data.user);
+            localStorage.setItem("token",data.token);
         }
 
     catch(error) {
