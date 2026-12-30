@@ -24,21 +24,21 @@ app.get("/",(req, res) => {
 
 });
  
-app.get("/api/students", async (req, res) => {
-    res.send("student added successfully");
-});
+// app.get("/api/students", async (req, res) => {
+//     res.send("student added successfully");
+// });
 
-app.get("/api/students", async (req,res) => {
-    try {
-        const result = await pool.query("SELECT * FROM project_students");
-        res.status(200).json(result.rows);
+// app.get("/api/students", async (req,res) => {
+//     try {
+//         const result = await pool.query("SELECT * FROM project_students");
+//         res.status(200).json(result.rows);
 
-    }
-    catch (error) {
-        console.log(error);
-        res.status(500).json({message: "internal server error"});
-    }
-});
+//     }
+//     catch (error) {
+//         console.log(error);
+//         res.status(500).json({message: "internal server error"});
+//     }
+// });
 
 
 

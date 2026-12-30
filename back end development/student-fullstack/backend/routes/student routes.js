@@ -6,7 +6,7 @@ import validatestudent from "../middleware/validatestudent.js";
 const router = express.Router();
 
 // get all student
-router.get("/students", async (req, res) => {
+router.get("/", async (req, res) => {
     const search = req.query.search || "";
     const result =await pool.query
     (`SELECT * FROM project_students

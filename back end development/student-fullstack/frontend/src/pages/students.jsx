@@ -1,16 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import apiRequest from "../service/api.js";
 function Students(){
     const [students,setStudents]=useState([
-        {id:1, name:"kumar",age:20},
+        /*{id:1, name:"kumar",age:20},
         {id:2, name:"ahamad",age:21},
-        {id:3, name:"mohemad",age:23}
+        {id:3, name:"mohemad",age:23}*/
     ]);
 
     const[name,setName] =useState ("");
     const[age,setAge]=useState ("");
     
-async function getStudents() {
+/*async function getStudents() {
     try {
         const data =await apiRequest("students");
         console.log(data);
@@ -22,100 +22,119 @@ async function getStudents() {
         }
     
 }
-    function addStudent (event){
+*/
+
+async function getStudents(){
+    try{
+        const data=await apiRequest("/students");
+        const formattedStudent=data.map(student=>({
+            id:student.student_id ,
+            name:student.student_name ,
+            age:student.age 
+
+        }));
+
+            setStudents(formattedStudent);
+            console.log(formattedStudent);
+        } catch (error) {
+            console.log(error.message);
+        }
+    }
+
+    useEffect(() => {
+        getStudents();
+    }, []);
+
+    function addStudent(event) {
         event.preventDefault();
 
+        const parsedAge = Number(age);
 
-        const parsedAge=Number(age);
-        
-      if(!name.trim() ||
-      !Number.isInteger(parsedAge) ||
-      parsedAge<16 ||
-      parsedAge >35   
-    )
+        if (
+            !name.trim() ||
+            !Number.isInteger(parsedAge) ||
+            parsedAge < 16 ||
+            parsedAge > 35
+        ) {
+            return;
+        }
 
-    {
-    return;
+        const newStudent = {
+            id: crypto.randomUUID(),
+            name: name.trim(),
+            age: parsedAge
+        };
+
+        setStudents(previousStudents => [
+            ...previousStudents,
+            newStudent
+        ]);
+
+        setName("");
+        setAge("");
     }
-    
-    const newStudent ={
-        id:crypto.randomUUID(),
-        name:name.trim(),
-        age:parsedAge
-    };
 
-    setStudents((previouseStudents) =>[
-        ...previouseStudents,newStudent
-    ]);
-
-    setName("");
-    setAge("");
-
-
-    function deleteStudents(id){
-        setStudents(previouseStudents=>
-            previouseStudents.filter(student =>student.id!==id)
+    function deleteStudents(id) {
+        setStudents(previousStudents =>
+            previousStudents.filter(student => student.id !== id)
         );
-
-        
     }
 
+    return (
+        <div>
+            <h1>Student Managment Systerm</h1>
 
-  }
+            <button type="button" onClick={getStudents}>Get Students</button>
+            <form onSubmit={addStudent}>
+                <input
+                    placeholder="Student Name"
+                    value={name}
+                    onChange={e => setName(e.target.value)}
+                    required
+                />
 
-  return(
-    <div>
-        <h1>Student Managment Systerm </h1>
+                <input
+                    type="number"
+                    placeholder="Age"
+                    value={age}
+                    onChange={e => setAge(e.target.value)}
+                    min={16}
+                    max={35}
+                    required
+                />
 
-        <button onClick={getStudents}>Get Students</button>
-        <form onSubmit={addStudent}>
-            <input
-            placeholder="Student Name"
-            value={name}
-            onChange={e=>setName(e.target.value)}
-            required />
+                <button type="submit">Add Student</button>
 
-
-            <input
-            type="number"
-            placeholder="Age"
-            value={age}
-            onChange={e=>setAge(e.target.value)}
-            min={16}
-            max={35}
-            required/>
-
-            <button type="submit">Add Student</button>
-
-            <h2>Student List</h2>
-            <table border ="1">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Age</th>
-                        <th>Action</th>
-
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {students.map(student=>(
-                        <tr key={student.id}>
-                            <td>{student.name}</td>
-                            <td>{student.age}</td>
-                            <td>
-                                <button
-                                type="button"
-                                 onClick={()=> deleteStudents(student.id)}>Delete</button>
-
-                            </td>
+                <h2>Student List</h2>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Action</th>
                         </tr>
-                    ))}
-                </tbody>
-            </table>
-        </form>
-    </div>
-  );
+                    </thead>
+
+                    <tbody>
+                        {students.map(student => (
+                            <tr key={student.id}>
+                                <td>{student.name}</td>
+                                <td>{student.age}</td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        onClick={() => deleteStudents(student.id)}
+                                    >
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </form>
+        </div>
+    );
 }
 
 export default Students;

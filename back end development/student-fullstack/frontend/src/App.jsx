@@ -353,7 +353,7 @@ export default App;
 */
 
 //react router 
-import { Routes,Route,Link} from "react-router"
+/*import { Routes,Route,Link} from "react-router"
 import Students from "./pages/students.jsx";
 import Login from "./pages/login.jsx";
 
@@ -421,10 +421,10 @@ function App () {
 }
 
 export default App;
-
+*/
 
 //mini project
-/*import Students from "./pages/students.jsx";
+import Students from "./pages/students.jsx";
 
 function App() {
   return(
@@ -434,4 +434,3 @@ function App() {
 }
 
 export default App;
-*/
