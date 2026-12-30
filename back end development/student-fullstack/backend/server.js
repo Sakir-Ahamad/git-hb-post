@@ -12,9 +12,8 @@ app.use(cors({origin:process.env.FRONTEND_URL || "http://localhost:5173"}));
 app.use(express.json());
 app.use("/api/students", studentRoutes);
 app.use("/api/courses",courseRoutes);
-app.use(errorhandler);
 app.use("/api/auth",authRoutes);
-
+app.use(errorhandler);
 
 
 

@@ -14,19 +14,17 @@ function Login(){
         try{
             const data=await apiRequest(
                 "/auth/login",{method :"POST",
-                  headers:{"content-type":"application/json"
+                  headers:{"Content-Type":"application/json"},
 
-                  
-                },
 
                 body:JSON.stringify({
                     email:email,
                     password:password
-                })
+                }),
 
                 
                 
-            );
+         } );
 
             alert(data.message);
             console.log (data.user);
@@ -54,7 +52,7 @@ function Login(){
     
     return(
             <div>
-                <h1>Student Manajment Login </h1>
+                <h1>Student Management Login </h1>
 
                 <form onSubmit={handleLogin}>
                     <input 

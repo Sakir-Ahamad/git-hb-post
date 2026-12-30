@@ -390,13 +390,13 @@ function App () {
       <Link to ="/" >Home </Link>
       {"|"}
       
-      <Link to ="/student" >Students  </Link>
+     <Link to="/students">Students</Link> 
       {"|"}
 
       <Link to ="/about" >About </Link>
       {"|"}
       
-      <link to ="/login" >Login </link>
+      <Link to ="/login" >Login </Link>
       {"|"}
 
       <Link to ="/service" >Service </Link>
@@ -407,7 +407,7 @@ function App () {
     <Routes>
       <Route path="/" element ={<Home/>}/>
 
-      <Route path="/Students" element ={<Student/>}/>
+      <Route path="/students" element ={<Student/>}/>
 
       <Route path ="/about" element ={<About/>}/>
 
