@@ -1,0 +1,17 @@
+{
+  "name": "playcanvas-rush",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "playcanvas": "^2.3.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}

@@ -82,7 +82,7 @@ async function getStudents(){
 
     return (
         <div>
-            <h1>Student Managment Systerm</h1>
+            <h1><i>Student Managment Systerm</i></h1>
 
             <button type="button" onClick={getStudents}>Get Students</button>
             <form onSubmit={addStudent}>
@@ -106,17 +106,24 @@ async function getStudents(){
                 <button type="submit">Add Student</button>
 
                 <h2>Student List</h2>
-                <table border="1">
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Age</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+            </form>
 
-                    <tbody>
-                        {students.map(student => (
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {students.length === 0 ? (
+                        <tr>
+                            <td colSpan="3">NO STUDENT FOUND</td>
+                        </tr>
+                    ) : (
+                        students.map(student => (
                             <tr key={student.id}>
                                 <td>{student.name}</td>
                                 <td>{student.age}</td>
@@ -129,10 +136,10 @@ async function getStudents(){
                                     </button>
                                 </td>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </form>
+                        ))
+                    )}
+                </tbody>
+            </table>
         </div>
     );
 }
